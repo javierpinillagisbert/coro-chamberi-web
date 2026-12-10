@@ -1,9 +1,32 @@
 <!DOCTYPE html>
 
 <html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Agenda y actuaciones | Coro Chamberí Maristas</title><meta content="Agenda del Coro Chamberí Maristas actualizada con el curso 2025–2026 y el archivo de 2024–2025." name="description"/><meta content="#571d2b" name="theme-color"/>
-<meta content="website" property="og:type"/><meta content="Agenda y actuaciones | Coro Chamberí Maristas" property="og:title"/><meta content="Agenda del Coro Chamberí Maristas actualizada con el curso 2025–2026 y el archivo de 2024–2025." property="og:description"/><meta content="assets/images/coro-hero.jpg" property="og:image"/>
-<link href="assets/images/escudo.png" rel="icon" type="image/png"/><link href="assets/css/styles.css" rel="stylesheet"/><link href="https://coro-chamberi-web.netlify.app/agenda.html" rel="canonical"/></head>
+<title>Agenda y actuaciones | Coro Chamberí Maristas</title><meta content="Próximos conciertos y archivo de actuaciones del Coro Chamberí Maristas en Madrid." name="description"/><meta content="#571d2b" name="theme-color"/>
+<meta content="website" property="og:type"/><meta content="Agenda y actuaciones | Coro Chamberí Maristas" property="og:title"/><meta content="Próximos conciertos y archivo de actuaciones del Coro Chamberí Maristas en Madrid." property="og:description"/><meta content="assets/images/coro-hero.jpg" property="og:image"/>
+<link href="assets/images/escudo.png" rel="icon" type="image/png"/><link href="assets/css/styles.css" rel="stylesheet"/><link href="https://coro-chamberi-web.netlify.app/agenda.html" rel="canonical"/><style>
+/* La agenda usa la misma paleta que el resto de la web. */
+.agenda-upcoming { margin-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+.agenda-group-title { margin: 0 0 .45rem; }
+.agenda-group-intro { color: var(--ink-700); margin: 0 0 1.2rem; }
+.agenda-archive { border-top: 1px solid var(--line); padding-top: clamp(1.7rem, 4vw, 3rem); }
+.agenda-feature { scroll-margin-top: 7rem; }
+.agenda-upcoming .agenda-feature { display:grid; grid-template-columns: max-content minmax(0, 1fr); gap:clamp(1rem, 4vw, 2.4rem); align-items:start; background:var(--wine-900); color:var(--white); border:1px solid var(--wine-700); border-left:.35rem solid var(--gold-300); padding:clamp(1.15rem, 4vw, 2.4rem); border-radius:var(--radius-md); box-shadow:var(--shadow-md); }
+.agenda-upcoming .agenda-feature-date { color:var(--gold-300); display:grid; place-items:center; min-width:5rem; min-height:5rem; padding:.55rem .85rem; border:1px solid var(--gold-300); border-radius:var(--radius-sm); font-weight:800; letter-spacing:.08em; }
+.agenda-upcoming .agenda-feature-date strong { display:block; line-height:1; font-family:var(--serif); font-size:2.5rem; }
+.agenda-upcoming .agenda-feature-label { font-weight:800; letter-spacing:.09em; text-transform:uppercase; font-size:.75rem; color:var(--gold-300); }
+.agenda-upcoming .agenda-feature h3 { font-size:clamp(1.65rem, 4vw, 2.65rem); margin:.35rem 0 .85rem; color:inherit; }
+.agenda-upcoming .agenda-feature p { margin:.6rem 0 0; }
+.agenda-upcoming .agenda-feature a { display:inline-block; padding:.35rem 0; color:var(--gold-300); text-underline-offset:.2em; }
+.agenda-upcoming .agenda-feature a:focus-visible { outline:2px solid var(--gold-300); outline-offset:4px; }
+.agenda-archive .agenda-feature a { text-underline-offset:.2em; }
+.agenda-upcoming [hidden], .agenda-archive [hidden] { display:none !important; }
+@media (max-width: 560px) {
+  .agenda-upcoming .agenda-feature { grid-template-columns:minmax(0,1fr); gap:.85rem; }
+  .agenda-upcoming .agenda-feature-date { display:inline-flex; justify-self:start; gap:.45rem; min-width:0; min-height:0; align-items:baseline; }
+  .agenda-upcoming .agenda-feature-date strong { font-size:1.55rem; }
+}
+</style>
+</head>
 <body data-page="agenda"><a class="skip-link" href="#contenido">Saltar al contenido</a>
 <div class="top-note"><div class="container"><span>Música coral en Madrid · Desde 1991</span><span aria-hidden="true">·</span><a href="archivo.html">Conoce nuestra trayectoria</a></div></div>
 <header class="site-header"><div class="container nav-wrap">
@@ -11,15 +34,69 @@
 <nav aria-label="Navegación principal" class="site-nav"><a data-page="inicio" href="index.html">Inicio</a><a data-page="historia" href="historia.html">El coro</a><a data-page="agenda" href="agenda.html">Agenda</a><a data-page="galeria" href="galeria.html">Galería</a><a data-page="memorias" href="memorias.html">Memorias</a><a data-page="unete" href="unete.html">Únete</a><a data-page="contacto" href="contacto.html">Contacto</a></nav>
 <div class="nav-actions"><a class="btn btn-primary btn-small" href="contrata.html">Contrata al coro</a><button aria-expanded="false" aria-label="Abrir menú" class="menu-toggle" type="button"><span></span></button></div>
 </div></header><main id="contenido">
-<section class="page-hero"><div class="container"><nav aria-label="Migas de pan" class="breadcrumbs"><a href="index.html">Inicio</a><span>›</span><span>Agenda</span></nav><span class="hero-kicker">Programación publicada</span><h1>Agenda y archivo de actuaciones</h1><p class="lead">Repasa nuestras actuaciones y los conciertos de los últimos cursos. Las próximas fechas se anunciarán aquí cuando estén confirmadas.</p></div></section>
+<section class="page-hero"><div class="container"><nav aria-label="Migas de pan" class="breadcrumbs"><a href="index.html">Inicio</a><span>›</span><span>Agenda</span></nav><span class="hero-kicker">Programación publicada</span><h1>Agenda y archivo de actuaciones</h1><p class="lead">Encuentra los próximos conciertos del coro y consulta el archivo de actuaciones.</p></div></section>
 <section class="section"><div class="container">
-<div class="editorial-note reveal" id="concierto-navidad-2026"><strong>Concierto de Navidad del Coro Chamberí Maristas</strong><p><time datetime="2026-12-16T19:00:00+01:00">Miércoles 16 de diciembre de 2026, a las 19:00</time><br/>Convento de las Siervas de María · Plaza de Chamberí, 7, Madrid</p><p>Os invitamos a celebrar la Navidad en el barrio con villancicos y música coral. Entrada libre hasta completar aforo.</p><p><a href="https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Chamberi/Programacion-Cultural-de-Chamberi/Agenda-de-actividades-de-Chamberi/Musica-coral-Maristas-chamberi-2/?vgnextchannel=bbcff33afeee4910VgnVCM2000001f4a900aRCRD&amp;vgnextfmt=default&amp;vgnextoid=53b11379b05d1a10VgnVCM200000f921e388RCRD">Ver la ficha en la agenda del Ayuntamiento de Madrid</a></p></div>
-<nav aria-label="Cursos de agenda" class="subnav-chips"><a href="#curso-2526">2025–2026</a><a href="#curso-2425">2024–2025</a></nav>
-<div aria-label="Filtrar agenda" class="filter-bar"><button aria-pressed="true" class="filter-btn" data-filter="all">Todo</button><button aria-pressed="false" class="filter-btn" data-filter="concierto">Conciertos</button><button aria-pressed="false" class="filter-btn" data-filter="religioso">Misas y funerales</button><button aria-pressed="false" class="filter-btn" data-filter="celebracion">Celebraciones</button></div>
+<section class="agenda-upcoming" aria-labelledby="proximos-conciertos">
+<h2 class="agenda-group-title" id="proximos-conciertos">Próximos conciertos</h2>
+<p class="agenda-group-intro">Fechas confirmadas para escuchar al coro en directo.</p>
+<div id="agenda-proximos">
+<article class="agenda-feature" id="concierto-navidad-2026" data-type="concierto" data-archive-after="2026-12-17T00:00:00+01:00" data-archive-target="agenda-archivo-2627">
+<div class="agenda-feature-date" aria-hidden="true"><strong>16</strong><span>DIC</span></div>
+<div>
+<span class="agenda-feature-label">Próximo concierto</span>
+<h3>Concierto de Navidad del Coro Chamberí Maristas</h3>
+<p><time datetime="2026-12-16T19:00:00+01:00">Miércoles 16 de diciembre de 2026, a las 19:00</time><br/>Convento de las Siervas de María · Plaza de Chamberí, 7, Madrid</p>
+<p>Os invitamos a celebrar la Navidad en el barrio con villancicos y música coral. Entrada libre hasta completar aforo.</p>
+<p><a href="https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Chamberi/Programacion-Cultural-de-Chamberi/Agenda-de-actividades-de-Chamberi/Musica-coral-Maristas-chamberi-2/?vgnextchannel=bbcff33afeee4910VgnVCM2000001f4a900aRCRD&amp;vgnextfmt=default&amp;vgnextoid=53b11379b05d1a10VgnVCM200000f921e388RCRD">Ver la ficha en la agenda del Ayuntamiento de Madrid</a></p>
+</div>
+</article>
+</div>
+<p class="editorial-note" id="agenda-sin-proximos" hidden>No hay próximos conciertos anunciados. Las nuevas fechas se publicarán aquí.</p>
+</section>
+<section class="agenda-archive" aria-labelledby="actuaciones-pasadas">
+<h2 class="agenda-group-title" id="actuaciones-pasadas">Actuaciones pasadas</h2>
+<p class="agenda-group-intro">Consulta el archivo del coro por curso o tipo de actuación.</p>
+<nav aria-label="Cursos de actuaciones pasadas" class="subnav-chips"><a href="#curso-2627" hidden>2026–2027</a><a href="#curso-2526">2025–2026</a><a href="#curso-2425">2024–2025</a></nav>
+<div aria-label="Filtrar actuaciones pasadas" class="filter-bar"><button aria-pressed="true" class="filter-btn" data-filter="all">Todo</button><button aria-pressed="false" class="filter-btn" data-filter="concierto">Conciertos</button><button aria-pressed="false" class="filter-btn" data-filter="religioso">Misas y funerales</button><button aria-pressed="false" class="filter-btn" data-filter="celebracion">Celebraciones</button></div>
+<section id="curso-2627" aria-labelledby="agenda-titulo-2627" hidden><div class="section-heading"><h3 id="agenda-titulo-2627">Curso 2026–2027</h3></div><div class="event-list" id="agenda-archivo-2627"></div></section>
 <div class="section-heading reveal" id="curso-2526"><div><span class="eyebrow">Curso 2025–2026</span><h2>Curso 2025–2026</h2></div><p>Ocho actuaciones entre noviembre de 2025 y junio de 2026.</p></div>
 <div class="event-list"><article class="event-card reveal" data-type="religioso"><div class="event-card-date"><strong>21</strong><span>NOV</span></div><div><span class="event-tag">Curso 2025–26</span><h3>Misa de Santa Cecilia</h3><p><strong>Capilla de la Comunidad de Hermanos · Colegio Chamberí</strong></p><p>Celebración tradicional por Santa Cecilia, con un recuerdo especial para familiares, amigos y miembros del coro fallecidos.</p></div><span class="archive-badge">Archivo</span></article><article class="event-card reveal" data-type="concierto"><div class="event-card-date"><strong>13</strong><span>DIC</span></div><div><span class="event-tag">Curso 2025–26</span><h3>Concierto de Navidad</h3><p><strong>Iglesia de San José de la Montaña</strong></p><p>Concierto dentro de la programación del Ayuntamiento de Madrid, a través de la Junta Municipal de Chamberí.</p></div><span class="archive-badge">Archivo</span></article><article class="event-card reveal" data-type="concierto"><div class="event-card-date"><strong>20</strong><span>DIC</span></div><div><span class="event-tag">Curso 2025–26</span><h3>Concierto de Navidad</h3><p><strong>Iglesia del Santo Cristo de la Misericordia</strong></p><p>Segundo concierto de Navidad del curso 2025–2026.</p></div><span class="archive-badge">Archivo</span></article><article class="event-card reveal" data-type="religioso"><div class="event-card-date"><strong>16</strong><span>ENE</span></div><div><span class="event-tag">Curso 2025–26</span><h3>Funeral por Nicolás Uriel</h3><p><strong>Iglesia de San Antonio María Claret</strong></p><p>Participación del coro en el funeral por Nicolás Uriel, antiguo componente de la cuerda de tenores.</p></div><span class="archive-badge">Archivo</span></article><article class="event-card reveal" data-type="religioso"><div class="event-card-date"><strong>13</strong><span>FEB</span></div><div><span class="event-tag">Curso 2025–26</span><h3>Funeral por Hilario Franco</h3><p><strong>Iglesia del Santo Cristo de la Misericordia</strong></p><p>Participación del coro en el funeral por Hilario Franco, antiguo componente de la cuerda de bajos y marido de Ángeles Alomá.</p></div><span class="archive-badge">Archivo</span></article><article class="event-card reveal" data-type="concierto"><div class="event-card-date"><strong>21</strong><span>MAR</span></div><div><span class="event-tag">Curso 2025–26</span><h3>Concierto de Semana Santa</h3><p><strong>Iglesia del Santo Cristo de la Misericordia</strong></p><p>Concierto correspondiente a las actividades musicales del coro durante el tiempo de Semana Santa.</p></div><span class="archive-badge">Archivo</span></article><article class="event-card reveal" data-type="religioso"><div class="event-card-date"><strong>10</strong><span>MAY</span></div><div><span class="event-tag">Curso 2025–26</span><h3>Misa en canto gregoriano</h3><p><strong>Iglesia del Santo Cristo de la Misericordia</strong></p><p>Misa cantada principalmente en gregoriano, con cantos de la Misa VIII, De Angelis.</p></div><span class="archive-badge">Archivo</span></article><article class="event-card reveal" data-type="concierto"><div class="event-card-date"><strong>13</strong><span>JUN</span></div><div><span class="event-tag">Curso 2025–26</span><h3>Concierto de Fin de Curso</h3><p><strong>Iglesia del Santo Cristo de la Misericordia</strong></p><p>Concierto tradicional que cerró las actuaciones musicales del curso 2025–2026.</p></div><span class="archive-badge">Archivo</span></article></div>
 <div class="section-heading reveal" id="curso-2425" style="margin-top:4rem"><div><span class="eyebrow">Curso 2024–2025</span><h2>Curso 2024–2025</h2></div><p>Diez actuaciones que forman parte de nuestra historia musical.</p></div>
 <div class="event-list"><article class="event-card reveal" data-type="religioso"><div class="event-card-date"><strong>05</strong><span>OCT</span></div><div><span class="event-tag">Curso 2024–25</span><h3>Misa-funeral</h3><p><strong>Sala de audiovisuales del Colegio Chamberí</strong></p><p>Por Félix López Ortega, antiguo componente del Coro Chamberí Maristas. Celebra el capellán del Colegio, Vicente.</p></div><span class="archive-badge">Archivo</span></article><article class="event-card reveal" data-type="religioso"><div class="event-card-date"><strong>13</strong><span>OCT</span></div><div><span class="event-tag">Curso 2024–25</span><h3>Misa · 25 años sacerdotales</h3><p><strong>Parroquia del Santo Cristo de la Misericordia</strong></p><p>Celebración de las bodas de plata del sacerdote José Mejía Santana. Colaboración con el coro parroquial.</p></div><span class="archive-badge">Archivo</span></article><article class="event-card reveal" data-type="religioso"><div class="event-card-date"><strong>17</strong><span>OCT</span></div><div><span class="event-tag">Curso 2024–25</span><h3>Misa-funeral</h3><p><strong>Iglesia del Santo Cristo de la Misericordia</strong></p><p>Por Purificación, feligresa de la parroquia y madre de Yolanda y Mónica González. Colaboración con el coro parroquial.</p></div><span class="archive-badge">Archivo</span></article><article class="event-card reveal" data-type="celebracion"><div class="event-card-date"><strong>22</strong><span>NOV</span></div><div><span class="event-tag">Curso 2024–25</span><h3>Santa Cecilia</h3><p><strong>Capilla de la Comunidad de Hermanos</strong></p><p>Misa de acción de gracias en memoria de familiares y miembros del coro fallecidos. Cena de confraternización en el restaurante Anaur.</p></div><span class="archive-badge">Archivo</span></article><article class="event-card reveal" data-type="concierto"><div class="event-card-date"><strong>21</strong><span>DIC</span></div><div><span class="event-tag">Curso 2024–25</span><h3>Concierto de Navidad</h3><p><strong>Parroquia del Santo Cristo de la Misericordia</strong></p><p>Concierto de Navidad del Coro Chamberí Maristas.</p></div><span class="archive-badge">Archivo</span></article><article class="event-card reveal" data-type="religioso"><div class="event-card-date"><strong>10</strong><span>ENE</span></div><div><span class="event-tag">Curso 2024–25</span><h3>Misa-funeral</h3><p><strong>Iglesia del Santo Cristo de la Misericordia</strong></p><p>Por Jesús, marido de Ana García, soprano.</p></div><span class="archive-badge">Archivo</span></article><article class="event-card reveal" data-type="religioso"><div class="event-card-date"><strong>28</strong><span>FEB</span></div><div><span class="event-tag">Curso 2024–25</span><h3>Misa-funeral</h3><p><strong>Iglesia del Santo Cristo de la Misericordia</strong></p><p>Por Tere, madre del director del coro.</p></div><span class="archive-badge">Archivo</span></article><article class="event-card reveal" data-type="concierto"><div class="event-card-date"><strong>05</strong><span>ABR</span></div><div><span class="event-tag">Curso 2024–25</span><h3>Concierto de Semana Santa</h3><p><strong>Iglesia del Santo Cristo de la Misericordia</strong></p><p>Concierto de Semana Santa.</p></div><span class="archive-badge">Archivo</span></article><article class="event-card reveal" data-type="religioso"><div class="event-card-date"><strong>24</strong><span>ABR</span></div><div><span class="event-tag">Curso 2024–25</span><h3>Misa-funeral por Jesús García González</h3><p><strong>Iglesia del Santo Cristo de la Misericordia</strong></p><p>Profesor del Colegio Chamberí y componente del coro entre 1998/99 y 2015/16. Participaron el coro parroquial y el Coro Chamberí Maristas.</p></div><span class="archive-badge">Archivo</span></article><article class="event-card reveal" data-type="celebracion"><div class="event-card-date"><strong>22</strong><span>JUN</span></div><div><span class="event-tag">Curso 2024–25</span><h3>Corpus Christi</h3><p><strong>Iglesia del Santo Cristo de la Misericordia</strong></p><p>Festividad del Corpus Christi.</p></div><span class="archive-badge">Archivo</span></article></div>
+</section>
+<script>
+(() => {
+  const upcoming = document.getElementById('agenda-proximos');
+  const empty = document.getElementById('agenda-sin-proximos');
+  let timer;
+  function refreshAgenda() {
+    clearTimeout(timer);
+    const now = Date.now();
+    let next = Infinity;
+    upcoming.querySelectorAll('[data-archive-after]').forEach(card => {
+      const cutoff = Date.parse(card.dataset.archiveAfter);
+      const target = document.getElementById(card.dataset.archiveTarget);
+      if (!Number.isFinite(cutoff) || !target) return;
+      if (now < cutoff) { next = Math.min(next, cutoff); return; }
+      card.classList.add('event-card');
+      card.querySelector('.agenda-feature-date').classList.add('event-card-date');
+      const label = card.querySelector('.agenda-feature-label');
+      label.classList.add('event-tag');
+      label.textContent = 'Concierto celebrado';
+      const filter = document.querySelector('.filter-btn[aria-pressed="true"]');
+      card.hidden = Boolean(filter && filter.dataset.filter !== 'all' && filter.dataset.filter !== card.dataset.type);
+      target.append(card);
+      target.closest('section').hidden = false;
+      const link = document.querySelector('.subnav-chips a[href="#' + target.closest('section').id + '"]');
+      if (link) link.hidden = false;
+    });
+    empty.hidden = upcoming.querySelector('[data-archive-after]') !== null;
+    if (Number.isFinite(next)) timer = setTimeout(refreshAgenda, Math.min(next - now, 2147483647));
+  }
+  refreshAgenda();
+  document.addEventListener('visibilitychange', refreshAgenda);
+})();
+</script>
 </div></section>
 <section class="section section-dark"><div class="container cta-band"><div><span class="eyebrow" style="color:var(--gold-300)">Próxima programación</span><h2>Seguiremos cantando juntos</h2><p>Próximamente compartiremos nuevas fechas. Mientras tanto, puedes escribirnos si quieres asistir a un concierto o conocer el coro.</p></div><a class="btn btn-light" href="contacto.html">Contactar con el coro</a></div></section>
 </main><footer class="site-footer"><div class="container">
