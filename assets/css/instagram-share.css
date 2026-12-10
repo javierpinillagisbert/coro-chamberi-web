@@ -11,3 +11,13 @@
 .instagram-share [role="status"]:empty { margin: 0; }
 .instagram-share :is(a,button,summary):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 @media(max-width: 520px) { .instagram-share-formats { grid-template-columns: 1fr; } }
+
+/* Los iconos son decorativos: el nombre de la opción sigue visible. */
+.agenda-share .share-icon, .instagram-share .share-icon {
+  display: inline-block;
+  flex: none;
+  width: 1.18em;
+  height: 1.18em;
+  margin-inline-end: .38em;
+  vertical-align: -.2em;
+}
