@@ -36,7 +36,13 @@
   ]
 }</script><link rel="canonical" href="https://corochamberimaristas.com/"/><style>
 /* Aviso de conciertos en portada: visible sin interrumpir la navegación. */
-.home-event-feed[hidden] { display:none !important; }
+.home-event-feed[hidden], .home-event-controls[hidden] { display:none !important; }
+.home-event-controls { display:flex; align-items:center; justify-content:flex-end; gap:.5rem; margin-top:.45rem; }
+.home-event-controls button { display:inline-grid; place-items:center; appearance:none; padding:0; width:44px; height:44px; border:1px solid #571d2b; border-radius:.55rem; background:#fffaf6; color:#571d2b; font:700 1.35rem/1 system-ui,sans-serif; cursor:pointer; }
+.home-event-controls button:hover { background:#571d2b; color:#fff; }
+.home-event-controls button:focus-visible { outline:2px solid #571d2b; outline-offset:3px; }
+.home-event-position { min-width:4.25rem; text-align:center; font:750 .86rem/1.3 var(--sans); font-variant-numeric:tabular-nums; }
+.home-event-announcement { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
 .home-event-feed { padding:.85rem 0 1rem; background:#f6eee5; color:#30101e; border-bottom:1px solid #d6bdad; }
 .home-event-header { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:.3rem 1rem; margin-bottom:.45rem; }
 .home-event-header h2 { font:800 .85rem/1.35 var(--sans); letter-spacing:.11em; text-transform:uppercase; margin:0; color:#571d2b; }
@@ -51,7 +57,7 @@
 .home-event-cta:focus-visible { outline:2px solid #ffe3a3; outline-offset:3px; }
 @media (max-width:560px) { .home-event-item { grid-template-columns:max-content minmax(0,1fr); gap:.45rem .7rem; padding:.55rem .65rem; } .home-event-cta { grid-column:2; justify-self:start; min-height:44px; } }
 </style>
-<script src="assets/js/home-event-feed.js" defer></script><meta property="og:url" content="https://corochamberimaristas.com/"/>
+<script src="assets/js/home-event-feed.js?v=2" defer></script><meta property="og:url" content="https://corochamberimaristas.com/"/>
 </head>
 <body data-page="inicio"><a class="skip-link" href="#contenido">Saltar al contenido</a>
 <div class="top-note"><div class="container"><span>Música coral en Madrid · Desde 1991</span><span aria-hidden="true">·</span><a href="archivo.html">Conoce nuestra trayectoria</a></div></div>
@@ -64,6 +70,11 @@
 <div class="container home-event-inner">
 <header class="home-event-header"><h2 id="home-event-heading">Próximos conciertos</h2><a href="agenda.html#proximos-conciertos">Ver agenda</a></header>
 <ul class="home-event-list" id="home-event-list"></ul>
+<div class="home-event-controls" role="group" aria-label="Navegar por los conciertos" hidden>
+<button type="button" data-home-prev aria-label="Concierto anterior" aria-controls="home-event-list"><span aria-hidden="true">←</span></button>
+<span class="home-event-position" role="status" aria-atomic="true"><span data-home-position></span><span class="home-event-announcement" data-home-announcement></span></span>
+<button type="button" data-home-next aria-label="Siguiente concierto" aria-controls="home-event-list"><span aria-hidden="true">→</span></button>
+</div>
 <template id="home-event-item"><li class="home-event-item">
 <div class="home-event-date" aria-hidden="true"><strong data-home-day></strong><span data-home-month></span></div>
 <div class="home-event-copy"><h3 data-home-title></h3><p><time data-home-time></time><span data-home-venue></span></p></div>
