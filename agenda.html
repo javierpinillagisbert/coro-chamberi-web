@@ -75,6 +75,7 @@ body[data-page="agenda"] main .section-dark p { color:#fff; }
 .agenda-feature .agenda-share label { display:block; font-size:.9rem; margin-top:.5rem; }
 .agenda-feature .agenda-share input { display:block; width:100%; min-width:0; max-width:32rem; padding:.45rem; color:#24171c; background:#fff; border:1px solid #86707b; border-radius:.4rem; }
 </style>
+<link rel="stylesheet" href="assets/css/instagram-share.css"/>
 </head>
 <body data-page="agenda"><a class="skip-link" href="#contenido">Saltar al contenido</a>
 <div class="top-note"><div class="container"><span>Música coral en Madrid · Desde 1991</span><span aria-hidden="true">·</span><a href="archivo.html">Conoce nuestra trayectoria</a></div></div>
@@ -106,7 +107,16 @@ body[data-page="agenda"] main .section-dark p { color:#fff; }
 <button type="button" data-share-native hidden>Más apps</button>
 <button type="button" data-share-copy hidden>Copiar enlace</button>
 </div>
-<p class="agenda-share-tip">Para Instagram, prueba «Más apps» si está disponible, o copia el enlace y pégalo en un mensaje o en el sticker de enlace de una historia.</p>
+<details class="instagram-share" id="instagram-agenda" data-instagram-share>
+<summary>Instagram</summary>
+<p>Elige el formato. Si tu móvil muestra Instagram al compartir la imagen, podrás abrirlo desde ahí. Si no, guarda el cartel y súbelo desde la app.</p>
+<div class="instagram-share-formats">
+<div><strong>Historia · 9:16</strong><a data-instagram-download href="assets/images/navidad-2026-instagram-historia.jpg" download>Descargar historia</a><button type="button" data-instagram-native hidden>Compartir historia desde el móvil</button></div>
+<div><strong>Publicación · 4:5</strong><a data-instagram-download href="assets/images/navidad-2026-instagram-publicacion.jpg" download>Descargar publicación</a><button type="button" data-instagram-native hidden>Compartir publicación desde el móvil</button></div>
+</div>
+<p class="instagram-share-tip">En una historia, puedes añadir el enlace al concierto con el sticker «Enlace».</p>
+<p data-instagram-status role="status"></p>
+</details>
 <p data-share-status role="status"></p>
 <div data-share-fallback hidden><label for="agenda-enlace-navidad-2026">Enlace al concierto</label><input id="agenda-enlace-navidad-2026" type="url" readonly value="https://corochamberimaristas.com/concierto-navidad-2026.html"/></div>
 <noscript><p><a href="https://corochamberimaristas.com/concierto-navidad-2026.html">Enlace directo al concierto</a></p></noscript>
@@ -209,4 +219,4 @@ body[data-page="agenda"] main .section-dark p { color:#fff; }
     });
   });
 })();
-</script><script src="assets/js/main.js"></script></body></html>
+</script><script src="assets/js/instagram-share.js" defer></script><script src="assets/js/main.js"></script></body></html>

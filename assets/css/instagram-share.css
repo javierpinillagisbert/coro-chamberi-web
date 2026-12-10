@@ -1,0 +1,13 @@
+
+/* Compartir carteles de Instagram sin cargar servicios de terceros. */
+.instagram-share { margin: .85rem 0 0; color: inherit; max-width: 46rem; scroll-margin-top: 7rem; }
+.instagram-share summary { color: inherit; background: transparent; border: 1px solid currentColor; border-radius: .6rem; width: fit-content; padding: .5rem .85rem; min-height: 44px; cursor: pointer; font-weight: 800; }
+.instagram-share p { font-size: .92rem; color: inherit; margin: .65rem 0; }
+.instagram-share-formats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.instagram-share-formats > div { display: flex; flex-direction: column; align-items: flex-start; gap: .2rem; padding: .6rem .8rem; border: 1px solid currentColor; border-radius: .6rem; }
+.instagram-share .instagram-share-formats a, .instagram-share button { min-height: 44px; display: inline-flex; align-items: center; padding: .3rem .15rem; color: inherit; text-decoration: underline; text-underline-offset: .2em; font-weight: 700; }
+.instagram-share button { background: transparent; border: 0; text-align: left; }
+.instagram-share [hidden] { display: none !important; }
+.instagram-share [role="status"]:empty { margin: 0; }
+.instagram-share :is(a,button,summary):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media(max-width: 520px) { .instagram-share-formats { grid-template-columns: 1fr; } }
