@@ -56,6 +56,24 @@ body[data-page="agenda"] .page-hero .hero-kicker { color:#ffe3a3; }
 .agenda-archive .subnav-chips a:focus-visible,
 .agenda-archive .filter-btn:focus-visible { outline:2px solid #571d2b; outline-offset:2px; }
 body[data-page="agenda"] main .section-dark p { color:#fff; }
+
+/* Compartir: enlaces directos, sin scripts de las redes sociales. */
+.agenda-feature .agenda-share { margin-top:1rem; color:#382b31; --share-text:#382b31; --share-line:#86707b; --share-panel:#fff; --share-focus:#571d2b; }
+.agenda-upcoming .agenda-share { color:#fff; --share-text:#ffe3a3; --share-line:#e3c98c; --share-panel:#30101e; --share-focus:#ffe3a3; }
+.agenda-feature .agenda-share summary,
+.agenda-feature .agenda-share-options a,
+.agenda-feature .agenda-share-options button { min-height:44px; padding:.48rem .8rem; border:1px solid var(--share-line); border-radius:var(--radius-sm); background:var(--share-panel); color:var(--share-text); font-weight:800; font-size:.92rem; line-height:1.55; cursor:pointer; }
+.agenda-feature .agenda-share summary { width:fit-content; }
+.agenda-feature .agenda-share-options { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.75rem; }
+.agenda-feature .agenda-share-options a,
+.agenda-feature .agenda-share-options button { display:inline-flex; align-items:center; text-decoration:none; margin:0; }
+.agenda-feature .agenda-share [hidden] { display:none !important; }
+.agenda-feature .agenda-share :is(a,button,summary,input):focus-visible { outline:2px solid var(--share-focus); outline-offset:3px; }
+.agenda-feature .agenda-share p.agenda-share-tip,
+.agenda-feature .agenda-share p[data-share-status] { font-size:.9rem; margin:.65rem 0 0; color:inherit; }
+.agenda-feature .agenda-share [data-share-status]:empty { margin:0; }
+.agenda-feature .agenda-share label { display:block; font-size:.9rem; margin-top:.5rem; }
+.agenda-feature .agenda-share input { display:block; width:100%; min-width:0; max-width:32rem; padding:.45rem; color:#24171c; background:#fff; border:1px solid #86707b; border-radius:.4rem; }
 </style>
 </head>
 <body data-page="agenda"><a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -79,6 +97,20 @@ body[data-page="agenda"] main .section-dark p { color:#fff; }
 <p><time datetime="2026-12-16T19:00:00+01:00">Miércoles 16 de diciembre de 2026, a las 19:00</time><br/>Convento de las Siervas de María · Plaza de Chamberí, 7, Madrid</p>
 <p>Os invitamos a celebrar la Navidad en el barrio con villancicos y música coral. Entrada libre hasta completar aforo.</p>
 <p><a href="https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Chamberi/Programacion-Cultural-de-Chamberi/Agenda-de-actividades-de-Chamberi/Musica-coral-Maristas-chamberi-2/?vgnextchannel=bbcff33afeee4910VgnVCM2000001f4a900aRCRD&amp;vgnextfmt=default&amp;vgnextoid=53b11379b05d1a10VgnVCM200000f921e388RCRD">Ver la ficha en la agenda del Ayuntamiento de Madrid</a></p>
+<details class="agenda-share" data-agenda-share data-title="Concierto de Navidad del Coro Chamberí Maristas" data-text="Miércoles 16 de diciembre de 2026 a las 19:00 · Convento de las Siervas de María, Plaza de Chamberí, 7, Madrid. Entrada libre hasta completar aforo.">
+<summary>Compartir concierto</summary>
+<div class="agenda-share-options">
+<a href="https://wa.me/?text=Concierto%20de%20Navidad%20del%20Coro%20Chamber%C3%AD%20Maristas%0AMi%C3%A9rcoles%2016%20de%20diciembre%20de%202026%20a%20las%2019%3A00%20%C2%B7%20Convento%20de%20las%20Siervas%20de%20Mar%C3%ADa%2C%20Plaza%20de%20Chamber%C3%AD%2C%207%2C%20Madrid.%20Entrada%20libre%20hasta%20completar%20aforo.%0Ahttps%3A%2F%2Fcoro-chamberi-web.netlify.app%2Fagenda.html%23concierto-navidad-2026" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fcoro-chamberi-web.netlify.app%2Fagenda.html%23concierto-navidad-2026" target="_blank" rel="noopener noreferrer">Facebook</a>
+<a href="https://t.me/share/url?url=https%3A%2F%2Fcoro-chamberi-web.netlify.app%2Fagenda.html%23concierto-navidad-2026&amp;text=Concierto%20de%20Navidad%20del%20Coro%20Chamber%C3%AD%20Maristas%0AMi%C3%A9rcoles%2016%20de%20diciembre%20de%202026%20a%20las%2019%3A00%20%C2%B7%20Convento%20de%20las%20Siervas%20de%20Mar%C3%ADa%2C%20Plaza%20de%20Chamber%C3%AD%2C%207%2C%20Madrid.%20Entrada%20libre%20hasta%20completar%20aforo." target="_blank" rel="noopener noreferrer">Telegram</a>
+<button type="button" data-share-native hidden>Más apps</button>
+<button type="button" data-share-copy hidden>Copiar enlace</button>
+</div>
+<p class="agenda-share-tip">Para Instagram, prueba «Más apps» si está disponible, o copia el enlace y pégalo en un mensaje o en el sticker de enlace de una historia.</p>
+<p data-share-status role="status"></p>
+<div data-share-fallback hidden><label for="agenda-enlace-navidad-2026">Enlace al concierto</label><input id="agenda-enlace-navidad-2026" type="url" readonly value="https://coro-chamberi-web.netlify.app/agenda.html#concierto-navidad-2026"/></div>
+<noscript><p><a href="https://coro-chamberi-web.netlify.app/agenda.html#concierto-navidad-2026">Enlace directo al concierto</a></p></noscript>
+</details>
 </div>
 </article>
 </div>
@@ -140,4 +172,41 @@ body[data-page="agenda"] main .section-dark p { color:#fff; }
 </div>
 <div class="footer-voices"><div aria-hidden="true" class="footer-staves"><span><b>S</b><i></i></span><span><b>A</b><i></i></span><span><b>T</b><i></i></span><span><b>B</b><i></i></span></div><strong>Cuatro cuerdas. Una sola voz.</strong></div>
 <div class="footer-bottom"><span>© 2026 Coro Chamberí Maristas</span><span>Una historia de música y encuentros desde 1991</span><a href="privacidad.html">Privacidad</a></div>
-</div></footer><div aria-live="polite" class="toast" role="status"></div><script src="assets/js/main.js"></script></body></html>
+</div></footer><div aria-live="polite" class="toast" role="status"></div><script>
+(() => {
+  document.querySelectorAll('[data-agenda-share]').forEach(control => {
+    const native = control.querySelector('[data-share-native]');
+    const copy = control.querySelector('[data-share-copy]');
+    const status = control.querySelector('[data-share-status]');
+    const fallback = control.querySelector('[data-share-fallback]');
+    const field = fallback.querySelector('input');
+    const data = { title: control.dataset.title, text: control.dataset.text, url: field.value };
+    function showLink() {
+      fallback.hidden = false;
+      field.focus();
+      field.select();
+      status.textContent = 'Copia el enlace del campo.';
+    }
+    const nativeAvailable = typeof navigator.share === 'function' &&
+      (typeof navigator.canShare !== 'function' || navigator.canShare(data));
+    if (nativeAvailable) {
+      native.hidden = false;
+      native.addEventListener('click', async () => {
+        status.textContent = '';
+        try { await navigator.share(data); }
+        catch (error) { if (error.name !== 'AbortError') status.textContent = 'Usa una de las otras opciones o copia el enlace.'; }
+      });
+    }
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      status.textContent = '';
+      if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') { showLink(); return; }
+      try {
+        await navigator.clipboard.writeText(data.url);
+        fallback.hidden = true;
+        status.textContent = 'Enlace copiado.';
+      } catch { showLink(); }
+    });
+  });
+})();
+</script><script src="assets/js/main.js"></script></body></html>
