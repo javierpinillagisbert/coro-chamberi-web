@@ -25,6 +25,37 @@
   .agenda-upcoming .agenda-feature-date { display:inline-flex; justify-self:start; gap:.45rem; min-width:0; min-height:0; align-items:baseline; }
   .agenda-upcoming .agenda-feature-date strong { font-size:1.55rem; }
 }
+
+/* Contraste reforzado únicamente en el contenido de la agenda. */
+body[data-page="agenda"] .page-hero { background: linear-gradient(135deg, #26101b, #3c2338); color:#fff; isolation:isolate; }
+body[data-page="agenda"] .page-hero::before,
+body[data-page="agenda"] .page-hero::after { z-index:-1; opacity:.06; pointer-events:none; }
+body[data-page="agenda"] .page-hero h1,
+body[data-page="agenda"] .page-hero .lead { color:#fff; }
+body[data-page="agenda"] .page-hero .breadcrumbs,
+body[data-page="agenda"] .page-hero .breadcrumbs a { color:#f7ecf2; }
+body[data-page="agenda"] .page-hero .breadcrumbs a { text-decoration:underline; text-underline-offset:.18em; }
+body[data-page="agenda"] .page-hero .hero-kicker { color:#ffe3a3; }
+.agenda-upcoming .agenda-feature { background:#30101e; }
+.agenda-upcoming .agenda-feature h3,
+.agenda-upcoming .agenda-feature p,
+.agenda-upcoming .agenda-feature time { color:#fff; }
+.agenda-upcoming .agenda-feature-date,
+.agenda-upcoming .agenda-feature-label,
+.agenda-upcoming .agenda-feature a,
+.agenda-upcoming .agenda-feature a:visited { color:#ffe3a3; }
+.agenda-upcoming .agenda-feature-date { border-color:#ffe3a3; }
+.agenda-group-title, .agenda-archive .event-card h3 { color:#24171c; }
+.agenda-group-intro, .agenda-upcoming .editorial-note,
+.agenda-archive .section-heading p, .agenda-archive .event-card p,
+.agenda-archive .event-card-date span, .agenda-archive .event-tag { color:#382b31; }
+.agenda-archive .subnav-chips, .agenda-archive .filter-bar { background:#fff; }
+.agenda-archive .subnav-chips a, .agenda-archive .filter-btn { color:#382b31; background:#fff; border-color:#86707b; }
+.agenda-archive .filter-btn[aria-pressed="true"] { color:#fff; background:#571d2b; border-color:#571d2b; }
+.agenda-archive .archive-badge { color:#571d2b; background:#f6f0e6; }
+.agenda-archive .subnav-chips a:focus-visible,
+.agenda-archive .filter-btn:focus-visible { outline:2px solid #571d2b; outline-offset:2px; }
+body[data-page="agenda"] main .section-dark p { color:#fff; }
 </style>
 </head>
 <body data-page="agenda"><a class="skip-link" href="#contenido">Saltar al contenido</a>
