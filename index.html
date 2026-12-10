@@ -32,7 +32,24 @@
     "https://corochamberimaristas.wordpress.com/",
     "https://www.instagram.com/coro_chamberi_maristas/"
   ]
-}</script><link href="https://coro-chamberi-web.netlify.app/" rel="canonical"/></head>
+}</script><link href="https://coro-chamberi-web.netlify.app/" rel="canonical"/><style>
+/* Aviso de conciertos en portada: visible sin interrumpir la navegación. */
+.home-event-feed[hidden] { display:none !important; }
+.home-event-feed { padding:.85rem 0 1rem; background:#f6eee5; color:#30101e; border-bottom:1px solid #d6bdad; }
+.home-event-header { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:.3rem 1rem; margin-bottom:.45rem; }
+.home-event-header h2 { font:800 .85rem/1.35 var(--sans); letter-spacing:.11em; text-transform:uppercase; margin:0; color:#571d2b; }
+.home-event-header a { color:#571d2b; font-size:.86rem; font-weight:750; text-underline-offset:.2em; }
+.home-event-list { margin:0; padding:0; list-style:none; display:grid; gap:.6rem; }
+.home-event-item { display:grid; grid-template-columns:max-content minmax(0,1fr) max-content; gap:.4rem 1rem; align-items:center; background:#30101e; color:#fff; border:1px solid #571d2b; border-inline-start:.3rem solid #b68b53; border-radius:.9rem; padding:.65rem .85rem; }
+.home-event-date { display:grid; place-items:center; min-width:3.4rem; padding:.3rem .55rem; border:1px solid #e9c987; border-radius:.55rem; color:#ffe3a3; text-transform:uppercase; font:800 .73rem/1.25 var(--sans); letter-spacing:.06em; }
+.home-event-date strong { font:700 1.65rem/.97 var(--serif); letter-spacing:0; }
+.home-event-copy h3 { margin:0 0 .23rem; font-size:clamp(1.13rem,2.4vw,1.7rem); line-height:1.13; color:#fff; }
+.home-event-copy p { margin:0; font-size:.88rem; line-height:1.4; color:#faeae4; }
+.home-event-cta { min-height:42px; display:inline-flex; align-items:center; gap:.45rem; justify-content:center; padding:.35rem .7rem; border:1px solid #e9c987; border-radius:.55rem; color:#ffe3a3; font-size:.87rem; font-weight:800; text-underline-offset:.18em; }
+.home-event-cta:focus-visible { outline:2px solid #ffe3a3; outline-offset:3px; }
+@media (max-width:560px) { .home-event-item { grid-template-columns:max-content minmax(0,1fr); gap:.45rem .7rem; padding:.55rem .65rem; } .home-event-cta { grid-column:2; justify-self:start; min-height:44px; } }
+</style>
+<script src="assets/js/home-event-feed.js" defer></script></head>
 <body data-page="inicio"><a class="skip-link" href="#contenido">Saltar al contenido</a>
 <div class="top-note"><div class="container"><span>Música coral en Madrid · Desde 1991</span><span aria-hidden="true">·</span><a href="archivo.html">Conoce nuestra trayectoria</a></div></div>
 <header class="site-header"><div class="container nav-wrap">
@@ -40,6 +57,17 @@
 <nav aria-label="Navegación principal" class="site-nav"><a data-page="inicio" href="index.html">Inicio</a><a data-page="historia" href="historia.html">El coro</a><a data-page="agenda" href="agenda.html">Agenda</a><a data-page="galeria" href="galeria.html">Galería</a><a data-page="memorias" href="memorias.html">Memorias</a><a data-page="unete" href="unete.html">Únete</a><a data-page="contacto" href="contacto.html">Contacto</a></nav>
 <div class="nav-actions"><a class="btn btn-primary btn-small" href="contrata.html">Contrata al coro</a><button aria-expanded="false" aria-label="Abrir menú" class="menu-toggle" type="button"><span></span></button></div>
 </div></header><main id="contenido">
+<aside class="home-event-feed" aria-labelledby="home-event-heading" hidden>
+<div class="container home-event-inner">
+<header class="home-event-header"><h2 id="home-event-heading">Próximos conciertos</h2><a href="agenda.html#proximos-conciertos">Ver agenda</a></header>
+<ul class="home-event-list" id="home-event-list"></ul>
+<template id="home-event-item"><li class="home-event-item">
+<div class="home-event-date" aria-hidden="true"><strong data-home-day></strong><span data-home-month></span></div>
+<div class="home-event-copy"><h3 data-home-title></h3><p><time data-home-time></time><span data-home-venue></span></p></div>
+<a class="home-event-cta" data-home-link>Ver concierto <span aria-hidden="true">↗</span></a>
+</li></template>
+</div></aside>
+<noscript><div class="container"><p><a href="agenda.html#proximos-conciertos">Consultar próximos conciertos en la agenda</a></p></div></noscript>
 <section class="hero" style="--hero-image:url('assets/images/coro-hero.jpg')"><div class="container hero-inner"><span class="hero-kicker">Coro Chamberí Maristas · Madrid · Desde 1991</span><h1>Hay recuerdos que no se cuentan. <em>Se cantan.</em></h1><p class="lead">Desde 1991, reunimos voces, generaciones y emociones para convertir cada encuentro en algo que permanece.</p><div class="hero-actions"><a class="btn btn-light" href="#bienvenida">Escucha nuestra historia</a><a class="btn btn-ghost-light" href="agenda.html">Ver agenda</a></div></div><div aria-hidden="true" class="hero-voice-motif"><div class="voice-line voice-s"><span>S</span><i></i></div><div class="voice-line voice-a"><span>A</span><i></i></div><div class="voice-line voice-t"><span>T</span><i></i></div><div class="voice-line voice-b"><span>B</span><i></i></div><small>Cuatro cuerdas · una sola voz</small></div></section>
 <section aria-label="El coro en cifras" class="stats-strip"><div class="container stats-card reveal"><div class="stat"><strong>1991</strong><span>Año de fundación</span></div><div class="stat"><strong>+400</strong><span>Composiciones</span></div><div class="stat"><strong>+450</strong><span>Actuaciones</span></div><div class="stat"><strong>2 días</strong><span>De ensayo semanal</span></div></div></section>
 <section class="section" id="bienvenida"><div class="container grid-2"><div class="reveal"><span class="eyebrow">Bienvenida</span><h2>Un canto a la vida</h2><p class="lead">Bienvenidos a la página web de la agrupación musical Coro Chamberí Maristas.</p><p>Un cariñoso saludo para todos los que, como nosotros, comparten la afición por la música y que con toda ilusión contribuyen a divulgar la música de coro por todos los lugares.</p><p>Nos encontramos en Madrid, en el Colegio Chamberí que rigen los Hermanos Maristas, en la calle Rafael Calvo, 12.</p><div class="hero-actions"><a class="btn btn-primary" href="historia.html">Descubrir la historia</a><a class="btn btn-secondary" href="archivo.html">Conocer nuestras memorias</a></div></div><div class="media-frame reveal"><img alt="Coro Chamberí Maristas durante una actuación" src="assets/images/comunidad.jpg"/><div class="media-caption"><div><strong>Más de tres décadas cantando</strong><br/><small>Comunidad, música y memoria</small></div></div></div></div></section>
