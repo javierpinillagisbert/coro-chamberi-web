@@ -3,22 +3,17 @@
 Sitio HTML/CSS/JS para publicación en Netlify.
 
 ## Despliegue
-- `index.html` y la carpeta `assets/` en la raíz de publicación.
-- En Netlify, activar **Forms → Form detection → Enable** y hacer un nuevo deploy.
-- Formularios estáticos: `contacto`, `unete`, `contratacion`.
-- Configurar email en **Forms → Submission notifications → Add notification → Email notification**; destino sugerido `coro@maristaschamberi.com`.
-- Realizar pruebas reales con un envío a cada formulario, verificar que aparecen en Forms y confirmar la recepción del correo.
-- La página `gracias.html` se muestra tras el POST, solo si Netlify procesó el envío.
-- En GitHub Pages los formularios **no se procesan**.
+- Ejecuta `python3 scripts/build.py` desde la raíz. No requiere instalar dependencias.
+- Netlify ejecuta el mismo comando y publica solo `dist/`: páginas públicas, recursos estáticos, `robots.txt`, `sitemap.xml` y `_redirects`. La documentación y los scripts de compilación quedan fuera del sitio.
+- La portada canónica es `https://corochamberimaristas.com/`; las demás páginas públicas conservan sus URL `.html`. Las variantes históricas redirigen a esas URL.
+- Al añadir una página, enlázala desde el HTML, incluye sus metadatos y actualiza `sitemap.xml` y `_redirects`. Actualiza `lastmod` con la fecha de un cambio significativo en el contenido, enlaces o datos estructurados, no con la fecha de cada despliegue.
+- El contacto público usa enlaces de correo. La página obsoleta `gracias.html` redirige a la página de contacto; no confirma ningún envío.
 
-## Antes de publicar el dominio final
+## Revisiones editoriales y de privacidad
 - Confirmar el nombre legal y las obligaciones del responsable del tratamiento; revisar `privacidad.html` con el coro y adecuar al RGPD/LOPDGDD.
-- Confirmar consentimiento y derechos de publicación de fotografías, nombres e himno.
-- Las fotografías de galería todavía usan URL externas de WordPress: no eliminar ese sitio hasta descargarlas al proyecto.
+- Confirmar los permisos y derechos de publicación de fotografías, nombres e himno.
+- Las fotografías de galería todavía usan URL externas de WordPress: no eliminar ese sitio sin validar la migración de las imágenes con permiso.
 - Revisar agenda, integrantes, correo y otros datos públicos con la persona responsable del coro.
-- Al comprar el dominio, actualizar URLs canonical/og:url/JSON-LD, `robots.txt` y `sitemap.xml`.
-- Confirmar si el sitio de Netlify es `https://coro-chamberi-web.netlify.app/`: SEO usa esa dirección provisional hasta el cambio de dominio.
-- Opcional: retirar documentación interna (`*.md`) antes de desplegar.
 
 ## Archivos
 - HTML en raíz.

@@ -18,6 +18,7 @@
       nav.classList.remove('open');
       menuToggle.setAttribute('aria-expanded', 'false');
     }));
+    body.classList.add('nav-enhanced');
   }
 
   const observer = 'IntersectionObserver' in window
@@ -66,6 +67,7 @@
   });
 
   const yearButtons = document.querySelectorAll('[data-memory-tab]');
+  if (yearButtons.length) body.classList.add('memory-enhanced');
   yearButtons.forEach(button => {
     button.addEventListener('click', () => {
       const target = button.dataset.memoryTab;

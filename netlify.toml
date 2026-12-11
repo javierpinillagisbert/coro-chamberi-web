@@ -1,0 +1,7 @@
+[build]
+  command = "python3 scripts/build.py"
+  publish = "dist"
+
+# El sitio conserva las URL .html ya publicadas.
+[build.processing.html]
+  pretty_urls = false
