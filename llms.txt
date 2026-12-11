@@ -1,0 +1,25 @@
+# Coro Chamberí Maristas
+
+> Web oficial del Coro Chamberí Maristas, coro mixto amateur fundado en 1991 en el barrio de Chamberí, Madrid.
+
+El coro realiza actuaciones de forma voluntaria. La agenda distingue los próximos conciertos de las actuaciones pasadas. Cada ficha indica la fecha, la hora, el lugar y, cuando se conoce, las condiciones de entrada.
+
+## Conciertos y participación
+
+- [Portada](https://corochamberimaristas.com/): Presentación del coro y acceso a los próximos conciertos.
+- [Agenda](https://corochamberimaristas.com/agenda.html): Conciertos programados y archivo de actuaciones.
+- [Únete al coro](https://corochamberimaristas.com/unete.html): Admisiones, ensayos y cómo solicitar información.
+- [Contrata al coro](https://corochamberimaristas.com/contrata.html): Cómo consultar disponibilidad para conciertos y celebraciones.
+- [Contacto](https://corochamberimaristas.com/contacto.html): Canales de contacto y dirección del coro.
+
+## Historia y archivo
+
+- [Historia](https://corochamberimaristas.com/historia.html): Fundación y trayectoria del coro desde 1991.
+- [Dirección musical](https://corochamberimaristas.com/director.html): Biografía del director.
+- [Actuaciones](https://corochamberimaristas.com/actuaciones.html): Archivo de conciertos y celebraciones.
+- [Memorias](https://corochamberimaristas.com/memorias.html): Recopilación de actividades por cursos.
+- [Archivo de la web](https://corochamberimaristas.com/archivo.html): Índice de las secciones públicas del sitio.
+
+## Información legal
+
+- [Privacidad, cookies y aviso legal](https://corochamberimaristas.com/privacidad.html): Información sobre el sitio y el tratamiento de datos.

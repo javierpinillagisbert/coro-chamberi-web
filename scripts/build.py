@@ -112,6 +112,14 @@ def build():
         check(valid_date, f"{loc}: lastmod no es una fecha válida de actualización.")
     check(len(locs) == len(set(locs)) and set(locs) == {SITE + route for route in pages},
           "El sitemap debe contener todas y solo las URL canónicas, sin duplicados.")
+    guide = (ROOT / "llms.txt").read_text(encoding="utf-8")
+    guide_links = re.findall(r"^- \[[^\]\n]+\]\((https://[^)\s]+)\)(?:: [^\n]+)?$", guide, re.M)
+    check(guide.startswith("# Coro Chamberí Maristas\n\n> ") and bool(guide_links),
+          "llms.txt debe incluir un título, un resumen y enlaces.")
+    check(len(guide_links) == len(set(guide_links)) and set(guide_links) <= set(locs),
+          "llms.txt solo debe enlazar URL públicas y canónicas del mapa del sitio.")
+    check('<link rel="describedby" href="/llms.txt"/>' in sources.get("/", ""),
+          "La portada debe enlazar la guía llms.txt.")
     check("/gracias.html" not in pages, "La confirmación de los antiguos formularios no es una ruta pública.")
     titles, descriptions, graph = set(), set(), defaultdict(set)
     references = 0
@@ -159,6 +167,8 @@ def build():
                     if target.fragment:
                         check(unquote(target.fragment) in pages[path].ids,
                               f"{route}: no existe el ancla {raw_url}.")
+            elif tag == "link" and attr == "href" and raw_url == "/llms.txt":
+                continue
             else:
                 check(path.startswith("/assets/") and (ROOT / path.lstrip("/")).is_file(),
                       f"{route}: destino interno inexistente o no canónico {raw_url}.")
@@ -184,7 +194,7 @@ def build():
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
-    for file in [*at_root.values(), *[ROOT / name for name in ("robots.txt", "sitemap.xml", "_redirects")]]:
+    for file in [*at_root.values(), *[ROOT / name for name in ("robots.txt", "sitemap.xml", "llms.txt", "_redirects")]]:
         shutil.copy2(file, OUT / file.name)
     shutil.copytree(ROOT / "assets", OUT / "assets")
     print(f"Build correcto: {len(pages)} páginas y {references} referencias internas validadas; salida en dist/.")
