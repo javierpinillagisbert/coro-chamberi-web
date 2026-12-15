@@ -1,0 +1,100 @@
+/* Opciones visibles de compartir, sin SDKs ni widgets de redes. */
+.event-share {
+  --share-fg: #531b2c;
+  --share-bg: #fff;
+  --share-panel: #fcf7f3;
+  --share-border: #b893a0;
+  --share-hover: #f4e3e8;
+  color: var(--share-fg);
+  background: var(--share-panel);
+  border: 1px solid var(--share-border);
+  border-radius: .9rem;
+  padding: clamp(.85rem, 2vw, 1.25rem);
+  margin: 1.3rem 0;
+  max-width: 46rem;
+}
+.agenda-upcoming .event-share {
+  --share-fg: #fff0c7;
+  --share-bg: #30101e;
+  --share-panel: #491b2c;
+  --share-border: #ba9972;
+  --share-hover: #603346;
+}
+.event-share > :is(h2,h4) {
+  color: inherit;
+  font: inherit;
+  font-weight: 850;
+  font-size: 1.16rem;
+  margin: 0 0 .65rem;
+}
+.event-share .event-share-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: .55rem;
+}
+.event-share .event-share-options > :is(a,button),
+.event-share .event-share-options > details > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .45rem .7rem;
+  margin: 0;
+  border: 1px solid var(--share-border);
+  border-radius: .55rem;
+  background: var(--share-bg);
+  color: var(--share-fg);
+  font: inherit;
+  font-weight: 750;
+  font-size: .9rem;
+  line-height: 1.25;
+  cursor: pointer;
+  text-decoration: none;
+}
+.event-share .event-share-options > details > summary::-webkit-details-marker { display: none; }
+.event-share .event-share-options > details > summary::after {
+  content: "";
+  width: .38em;
+  height: .38em;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-.1em) rotate(45deg);
+  margin-inline-start: .55em;
+}
+.event-share .event-share-options > details[open] > summary::after {
+  transform: translateY(.1em) rotate(225deg);
+}
+.event-share .event-share-options > :is(a,button):hover,
+.event-share .event-share-options > details > summary:hover { background: var(--share-hover); }
+.event-share .instagram-share { margin: 0; min-width: 0; }
+.event-share .instagram-share[open] { flex: 1 0 100%; }
+.event-share .instagram-share p,
+.event-share .instagram-share a,
+.event-share .event-share-status { color: inherit; }
+.event-share :is(a,button,summary,input):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.event-share [hidden] { display: none !important; }
+.event-share .share-icon {
+  display: inline-block;
+  flex: none;
+  width: 1.18em;
+  height: 1.18em;
+  margin-inline-end: .38em;
+}
+.event-share .event-share-status { margin: .55rem 0 0; font-size: .9rem; }
+.event-share .event-share-status:empty { margin: 0; }
+.event-share .event-share-link { margin-top: .55rem; font-size: .9rem; }
+.event-share .event-share-link input {
+  display: block;
+  width: 100%;
+  max-width: 35rem;
+  margin-top: .25rem;
+  padding: .55rem;
+  border: 1px solid var(--share-border);
+  border-radius: .5rem;
+  background: var(--share-bg);
+  color: var(--share-fg);
+  font: inherit;
+}
