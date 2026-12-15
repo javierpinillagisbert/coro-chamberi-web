@@ -87,6 +87,36 @@ def public_path(file):
     return "/" if file.name == "index.html" else "/" + file.name
 
 
+
+COOKIE_HEAD = '''<link rel="stylesheet" href="/assets/css/consentimiento.css"/>
+<script src="/assets/js/consentimiento.js" defer></script>'''
+COOKIE_BANNER = '''<section class="cookie-banner" aria-labelledby="cookie-banner-title" data-cookie-banner hidden>
+ <div class="container">
+  <h2 id="cookie-banner-title" tabindex="-1">Cookies de analítica</h2>
+  <p>Si aceptas, Google Analytics nos ayuda a saber qué páginas se visitan y cómo se usan. Puedes rechazarlo y seguir navegando igual, o cambiar de opinión en «Preferencias de cookies». <a href="/privacidad.html#cookies">Más información</a>.</p>
+  <p data-cookie-current></p>
+  <div class="cookie-options">
+   <button type="button" data-cookie-reject>Rechazar analítica</button>
+   <button type="button" data-cookie-accept>Aceptar analítica</button>
+  </div>
+ </div>
+</section>'''
+COOKIE_BUTTON = '<button type="button" data-cookie-manage hidden>Preferencias de cookies</button>'
+
+
+def add_cookie_controls(source, route):
+    # Una sola integración para toda la web; no insertar Google directamente en las páginas.
+    duplicate = (r'data-cookie-banner|/assets/js/consentimiento\.js|'
+                 r'(?:googletagmanager\.com|google-analytics\.com)/(?:gtm\.js|gtag/js|ns\.html|analytics\.js)')
+    if re.search(duplicate, source, re.I):
+        raise SystemExit(f"{route}: se detectó una integración de analítica duplicada.")
+    targets = (r"<head(?:\s[^>]*)?>", r"<main(?:\s[^>]*)?>", r'<div\s+class="footer-bottom">')
+    if not all(len(re.findall(pattern, source, re.I)) == 1 for pattern in targets):
+        raise SystemExit(f"{route}: no se pudieron insertar los controles de cookies una sola vez.")
+    source = re.sub(targets[0], lambda m: m[0] + "\n" + COOKIE_HEAD + "\n", source, count=1, flags=re.I)
+    source = re.sub(targets[1], lambda m: COOKIE_BANNER + "\n" + m[0], source, count=1, flags=re.I)
+    return re.sub(targets[2], lambda m: m[0] + COOKIE_BUTTON, source, count=1, flags=re.I)
+
 def build():
     def check(condition, message):
         if not condition:
@@ -94,7 +124,8 @@ def build():
 
     errors = []
     at_root = {public_path(p): p for p in ROOT.glob("*.html")}
-    sources = {route: p.read_text(encoding="utf-8") for route, p in at_root.items()}
+    sources = {route: add_cookie_controls(p.read_text(encoding="utf-8"), route)
+               for route, p in at_root.items()}
     pages = {route: Page(source) for route, source in sources.items()}
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
     check(robots == ROBOTS, "robots.txt no coincide con la política de rastreo.")
@@ -194,8 +225,10 @@ def build():
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
-    for file in [*at_root.values(), *[ROOT / name for name in ("robots.txt", "sitemap.xml", "llms.txt", "_redirects")]]:
-        shutil.copy2(file, OUT / file.name)
+    for route, file in at_root.items():
+        (OUT / file.name).write_text(sources[route], encoding="utf-8")
+    for name in ("robots.txt", "sitemap.xml", "llms.txt", "_redirects"):
+        shutil.copy2(ROOT / name, OUT / name)
     shutil.copytree(ROOT / "assets", OUT / "assets")
     print(f"Build correcto: {len(pages)} páginas y {references} referencias internas validadas; salida en dist/.")
 

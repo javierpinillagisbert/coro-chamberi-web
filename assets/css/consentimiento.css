@@ -1,0 +1,44 @@
+.cookie-banner {
+  background: #fcf7f3;
+  color: #38252d;
+  border-block-end: 1px solid #d5b9ab;
+  padding: clamp(1rem, 3vw, 1.55rem) 0;
+}
+.cookie-banner[hidden], [data-cookie-manage][hidden] { display: none !important; }
+.cookie-banner h2 {
+  color: #412131;
+  font: inherit;
+  font-size: 1.18rem;
+  font-weight: 800;
+  margin: 0 0 .35rem;
+}
+.cookie-banner p { margin: 0 0 .7rem; max-width: 62ch; }
+.cookie-banner p:empty { display: none; }
+.cookie-banner a { color: #571d2b; text-decoration: underline; text-underline-offset: .15em; }
+.cookie-options { display: flex; flex-wrap: wrap; gap: .55rem; }
+.cookie-options button {
+  min-height: 44px;
+  padding: .5rem .85rem;
+  border: 1px solid #6d374a;
+  border-radius: .55rem;
+  background: #fff;
+  color: #571d2b;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+.cookie-options button:hover { background: #f2e3e7; }
+[data-cookie-manage] {
+  border: 0;
+  background: none;
+  padding: .3rem 0;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+  cursor: pointer;
+}
+.cookie-banner :is(button,a,h2):focus-visible, [data-cookie-manage]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}

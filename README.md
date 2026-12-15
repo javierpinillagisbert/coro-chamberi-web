@@ -10,6 +10,12 @@ Sitio HTML/CSS/JS para publicación en Netlify.
 - `llms.txt` es una guía opcional para asistentes de IA. Mantén sus enlaces canónicos cuando cambien las secciones destacadas; no sustituye al sitemap ni a las reglas de rastreo.
 - El contacto público usa enlaces de correo. La página obsoleta `gracias.html` redirige a la página de contacto; no confirma ningún envío.
 
+## Analítica y consentimiento
+- La compilación incluye el aviso y el enlace de preferencias en todas las páginas públicas. No pegar otra etiqueta de Google en los HTML.
+- `assets/js/consentimiento.js` carga `GTM-P6FNH7VG` al aceptar la analítica, con destino GA4 `G-LWWYQR196G` y sin conceder permiso publicitario. No añadir publicidad, etiquetas ajenas a la medición, ni recogida de datos facilitados por los usuarios a esa configuración.
+- En Analytics, revisar la conservación, desactivar «Permitir capacidades de datos proporcionados por el usuario» y mantener la redacción de correos electrónicos. Si cambia la finalidad, actualizar también el aviso, la política y la versión de la preferencia.
+- Para comprobar el despliegue, verificar que no hay solicitudes a GTM ni GA antes de elegir o al rechazar, que se carga una sola vez al aceptar, y que se puede retirar el permiso desde el pie de página.
+
 ## Revisiones editoriales y de privacidad
 - Confirmar el nombre legal y las obligaciones del responsable del tratamiento; revisar `privacidad.html` con el coro y adecuar al RGPD/LOPDGDD.
 - Confirmar los permisos y derechos de publicación de fotografías, nombres e himno.
