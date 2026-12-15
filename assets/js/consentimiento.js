@@ -82,6 +82,20 @@
     if (started) location.reload();
   }
 
+  // Deja espacio para que el aviso fijo no tape el final de la página.
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(() => {
+      const root = document.documentElement;
+      if (banner.hidden) {
+        root.style.removeProperty('--cookie-banner-clearance');
+      } else {
+        const bottom = parseFloat(getComputedStyle(banner).bottom) || 0;
+        const clearance = Math.ceil(banner.getBoundingClientRect().height + bottom * 2);
+        root.style.setProperty('--cookie-banner-clearance', clearance + 'px');
+      }
+    }).observe(banner);
+  }
+
   function open(source) {
     opener = source || null;
     const value = read();

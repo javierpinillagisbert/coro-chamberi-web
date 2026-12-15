@@ -91,13 +91,15 @@ def public_path(file):
 COOKIE_HEAD = '''<link rel="stylesheet" href="/assets/css/consentimiento.css"/>
 <script src="/assets/js/consentimiento.js" defer></script>'''
 COOKIE_BANNER = '''<section class="cookie-banner" aria-labelledby="cookie-banner-title" data-cookie-banner hidden>
- <div class="container">
-  <h2 id="cookie-banner-title" tabindex="-1">Cookies de analítica</h2>
-  <p>Si aceptas, Google Analytics nos ayuda a saber qué páginas se visitan y cómo se usan. Puedes rechazarlo y seguir navegando igual, o cambiar de opinión en «Preferencias de cookies». <a href="/privacidad.html#cookies">Más información</a>.</p>
-  <p data-cookie-current></p>
+ <div class="cookie-banner-inner">
+  <div>
+   <h2 id="cookie-banner-title" tabindex="-1">Cookies de analítica</h2>
+   <p>Google Analytics solo se activa si aceptas. Puedes cambiarlo en el pie. <a href="/privacidad.html#cookies">Más información</a>.</p>
+   <p data-cookie-current></p>
+  </div>
   <div class="cookie-options">
-   <button type="button" data-cookie-reject>Rechazar analítica</button>
-   <button type="button" data-cookie-accept>Aceptar analítica</button>
+   <button type="button" data-cookie-reject>Rechazar</button>
+   <button type="button" data-cookie-accept>Aceptar</button>
   </div>
  </div>
 </section>'''

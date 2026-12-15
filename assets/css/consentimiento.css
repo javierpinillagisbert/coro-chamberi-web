@@ -1,24 +1,47 @@
 .cookie-banner {
+  position: fixed;
+  z-index: 1100;
+  inset-inline: max(.75rem, env(safe-area-inset-left)) max(.75rem, env(safe-area-inset-right));
+  inset-block-end: max(.75rem, env(safe-area-inset-bottom));
+  width: auto;
+  max-width: 62rem;
+  max-height: 65vh;
+  max-height: 65dvh;
+  overflow: auto;
+  margin-inline: auto;
+  padding: .8rem 1rem;
+  border: 1px solid #d5b9ab;
+  border-radius: .9rem;
   background: #fcf7f3;
   color: #38252d;
-  border-block-end: 1px solid #d5b9ab;
-  padding: clamp(1rem, 3vw, 1.55rem) 0;
+  box-shadow: 0 .35rem 1.6rem rgb(43 20 29 / 18%);
+  font-size: .9rem;
+  line-height: 1.45;
 }
 .cookie-banner[hidden], [data-cookie-manage][hidden] { display: none !important; }
+html { scroll-padding-bottom: var(--cookie-banner-clearance, 0px); }
+body { padding-bottom: var(--cookie-banner-clearance, 0px); }
+.cookie-banner-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .55rem 1.15rem;
+}
 .cookie-banner h2 {
   color: #412131;
   font: inherit;
-  font-size: 1.18rem;
+  font-size: 1rem;
   font-weight: 800;
-  margin: 0 0 .35rem;
+  margin: 0 0 .2rem;
 }
-.cookie-banner p { margin: 0 0 .7rem; max-width: 62ch; }
+.cookie-banner p { margin: 0; max-width: 64ch; }
+.cookie-banner [data-cookie-current]:not(:empty) { margin-top: .3rem; font-weight: 650; }
 .cookie-banner p:empty { display: none; }
 .cookie-banner a { color: #571d2b; text-decoration: underline; text-underline-offset: .15em; }
-.cookie-options { display: flex; flex-wrap: wrap; gap: .55rem; }
+.cookie-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
 .cookie-options button {
   min-height: 44px;
-  padding: .5rem .85rem;
+  padding: .4rem .65rem;
   border: 1px solid #6d374a;
   border-radius: .55rem;
   background: #fff;
@@ -28,6 +51,13 @@
   cursor: pointer;
 }
 .cookie-options button:hover { background: #f2e3e7; }
+@media (min-width: 45rem) {
+  .cookie-options { width: 19.5rem; }
+}
+@media (max-width: 44.999rem) {
+  .cookie-banner { padding: .65rem .75rem; }
+  .cookie-banner-inner { grid-template-columns: 1fr; }
+}
 [data-cookie-manage] {
   border: 0;
   background: none;
