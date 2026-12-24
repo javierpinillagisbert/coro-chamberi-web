@@ -836,44 +836,25 @@ p { margin: 0 0 1rem; color: var(--ink-700); }
 }
 
 .section-heading.musical {
-  position: relative;
-  padding-bottom: 1.65rem;
+  --staff-ink: #a97951;
+  --staff-fade: #d7bc91;
 }
 .section-heading.musical::after {
   content: "";
   grid-column: 1 / -1;
-  display: block;
-  width: min(100%, 620px);
-  height: 22px;
-  margin-top: .2rem;
-  opacity: .38;
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0 4px,
-    rgba(87,29,43,.34) 4px 5px
-  );
-  -webkit-mask-image: linear-gradient(90deg,#000 0 76%,transparent 100%);
-  mask-image: linear-gradient(90deg,#000 0 76%,transparent 100%);
+  width: min(100%, 38rem);
+  height: clamp(2.85rem, 7vw, 3.65rem);
+  margin: .15rem 0 0;
+  background:
+    url("../images/sello-musical.svg") center / auto 100% no-repeat,
+    repeating-linear-gradient(to bottom, var(--staff-ink) 0 1px, transparent 1px 5px) center / calc(100% - 1.15rem) 21px no-repeat,
+    linear-gradient(90deg, transparent, var(--staff-fade) 20% 80%, transparent) center / 100% 1px no-repeat;
 }
-.section-heading.musical::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  left: min(70%, 430px);
-  bottom: 13px;
-  width: 13px;
-  height: 9px;
-  border-radius: 55% 45% 55% 45%;
-  background: var(--wine-700);
-  transform: rotate(-18deg);
-  opacity: .72;
+.section-dark .section-heading.musical,
+.section-wine .section-heading.musical {
+  --staff-ink: #caa466;
+  --staff-fade: #ecd39e;
 }
-.section-dark .section-heading.musical::after,
-.section-wine .section-heading.musical::after {
-  background: repeating-linear-gradient(to bottom, transparent 0 4px, rgba(255,255,255,.35) 4px 5px);
-}
-.section-dark .section-heading.musical::before,
-.section-wine .section-heading.musical::before { background: var(--gold-300); }
 
 .section-listening {
   padding-top: clamp(4rem, 7vw, 6.5rem);
@@ -1024,32 +1005,23 @@ p { margin: 0 0 1rem; color: var(--ink-700); }
   transform: rotate(-4deg);
 }
 
-.musical-timeline::before { background: linear-gradient(var(--gold-500), var(--wine-800), var(--line)); width: 2px; }
+.musical-timeline::before { background: linear-gradient(var(--gold-500), var(--wine-800) 70%, var(--gold-500)); width: 2px; }
+.musical-timeline .timeline-year { align-self: start; padding-top: .16rem; }
 .musical-timeline .timeline-dot {
-  position: relative;
-  width: 31px;
-  height: 22px;
-  margin: 5px 0 0 2px;
-  border: 6px solid var(--ivory-50);
-  border-radius: 58% 42% 58% 42%;
-  transform: rotate(-16deg);
-  background: var(--wine-800);
-}
-.musical-timeline .timeline-dot::after {
-  content: "";
-  position: absolute;
-  width: 2px;
-  height: 28px;
-  right: -1px;
-  bottom: 9px;
-  background: var(--wine-800);
-  transform: rotate(16deg);
-  transform-origin: bottom;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: 0 3px 8px rgba(87,29,43,.18);
+  background: url("../images/nota-cronologia.svg") center / contain no-repeat;
 }
 .musical-timeline .timeline-copy {
   position: relative;
-  padding: 0 0 1.15rem 1.2rem;
-  border-left: 1px solid rgba(197,161,90,.28);
+  padding: .18rem 0 .85rem 1rem;
+  border-left: 1px solid rgba(169,121,81,.32);
+}
+@media (max-width: 560px) {
+  .musical-timeline .timeline-year { align-self: center; padding-top: 0; }
 }
 
 /* Agenda: aspecto de programa de concierto */
@@ -1174,7 +1146,6 @@ p { margin: 0 0 1rem; color: var(--ink-700); }
   .program-side .status-chip, .program-side small { writing-mode: horizontal-tb; transform: none; }
   .program-date strong { font-size: 2.15rem; }
   .program-copy { padding: 1rem; }
-  .section-heading.musical::before { left: 68%; }
 }
 
 /* COMPLETE ARCHIVE EXTENSIONS */
