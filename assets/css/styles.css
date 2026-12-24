@@ -418,8 +418,7 @@ p { margin: 0 0 1rem; color: var(--ink-700); }
 .cta-band {
   border-radius: var(--radius-lg);
   background:
-    linear-gradient(100deg, rgba(42,15,24,.98), rgba(75,49,93,.9)),
-    url("../images/coro-hero.jpg") center / cover;
+    linear-gradient(100deg, var(--wine-950), #4b315d);
   color: white;
   padding: clamp(2.2rem, 6vw, 5rem);
   display: grid;
@@ -1191,3 +1190,46 @@ p { margin: 0 0 1rem; color: var(--ink-700); }
 @media(max-width:720px){.archive-grid,.roster-grid,.quote-stack,.lyrics-layout{grid-template-columns:1fr}.voice-roster ul{columns:1}.gallery-album-header{align-items:start;flex-direction:column}.subnav-chips{position:relative;top:auto}.humor-grid{columns:1}.footer-grid-complete{grid-template-columns:1fr}.lyrics-card:last-child{grid-column:auto}}
 
 .archive-accordion{margin-top:2rem;border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden}.archive-accordion summary{cursor:pointer;padding:1.2rem 1.4rem;font-weight:900;color:var(--wine-800)}.archive-accordion[open] summary{border-bottom:1px solid var(--line)}.archive-transcript{padding:1.2rem 1.4rem}.legacy-note{margin-top:.75rem!important;color:var(--ink-500)}
+
+/* Una fotografía del coro, completa y separada del texto. */
+.hero.hero-with-photo {
+  min-height: 0;
+  background: linear-gradient(120deg, #281017 10%, #571d32 88%);
+}
+.hero-with-photo::before, .hero-with-photo::after { content: none; }
+.hero-photo-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(1.6rem, 3.8vw, 4.25rem);
+  padding-block: clamp(2.5rem, 6vw, 5.5rem) 6.5rem;
+}
+.hero-with-photo .hero-inner { padding: 0; }
+.hero-with-photo h1 { font-size: clamp(2.6rem, 4.5vw, 5.1rem); }
+.hero-with-photo .hero-kicker::before { width: 1.5rem; flex-shrink: 0; }
+.hero-choir-photo, .choir-editorial-photo {
+  margin: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.hero-choir-photo { border: 1px solid rgba(244, 223, 180, .35); background: #35131f; }
+.hero-choir-photo img, .choir-editorial-photo img { display: block; width: 100%; height: auto; }
+.hero-choir-photo figcaption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .3rem 1rem;
+  padding: .8rem 1rem;
+  color: #f0dfc8;
+  font-size: .83rem;
+}
+.hero-choir-photo a { color: #fff1d2; text-decoration: underline; text-underline-offset: .2em; }
+.choir-editorial-photo { background: white; border: 1px solid var(--line); }
+.choir-editorial-photo figcaption { color: var(--wine-900); padding: .8rem 1rem; text-align: center; font-size: .86rem; }
+.choir-archive-photo { max-width: 26rem; margin: -1rem auto 3rem; }
+@media (max-width: 800px) {
+  .hero-photo-layout { grid-template-columns: 1fr; gap: 1.6rem; padding-block: 1.5rem 4.8rem; }
+  .hero-choir-photo { grid-row: 1; }
+  .hero-with-photo h1 { font-size: clamp(2.25rem, 8vw, 4.1rem); }
+}
